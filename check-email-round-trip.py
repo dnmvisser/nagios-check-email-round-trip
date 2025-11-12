@@ -139,9 +139,10 @@ def main():
     found_message, folder = check_imap_message([IMAP_FOLDER_INBOX, IMAP_FOLDER_SPAM])
 
     if found_message is not None:
+        clean_message = found_message.replace("\r\n", "\n")
         received_at = datetime.datetime.now()
         round_trip_time = round((received_at - sent_at).total_seconds())
-        imap_log = f"IMAP server {IMAP_SERVER}:{IMAP_PORT} contains message in {folder}:\n\n{found_message}"
+        imap_log = f"IMAP server {IMAP_SERVER}:{IMAP_PORT} contains message in {folder}:\n\n{clean_message}"
         perf_data = f"rtt={round_trip_time}"
         result = f"Email arrived in {folder}, message round trip took {round_trip_time} seconds | {perf_data}\n{smtp_log}\n{imap_log}"
 
